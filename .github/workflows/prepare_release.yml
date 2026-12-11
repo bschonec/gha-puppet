@@ -29,6 +29,11 @@ on:
         required: false
         default: 'Release Automation'
         type: string
+      runs_on:
+        description: 'for local or github-hosted runners'
+        required: false
+        default: 'ubuntu-24.04'
+        type: string
       git_email:
         description: 'email for the git committer and author'
         required: false
@@ -58,7 +63,7 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     name: 'Prepare Release'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runs_on }}
     if: github.repository_owner == inputs.allowed_owner
     steps:
       - name: Checkout repository
