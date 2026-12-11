@@ -63,7 +63,7 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     name: 'Prepare Release'
-    runs-on: ${{ inputs.runs_on }}
+    runs-on: ${{ fromJSON(inputs.runs_on) }}
     if: github.repository_owner == inputs.allowed_owner
     steps:
       - name: Checkout repository
